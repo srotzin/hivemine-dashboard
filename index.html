@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HiveMine — AE1 Fleet Dashboard</title>
+  <meta name="description" content="HiveMine fleet monitoring dashboard — 115× IceRiver AE1 miners on the Aleo Network via ZKWork pool." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Inline SVG favicon (hex mark) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 3 L27 9 L27 23 L16 29 L5 23 L5 9 Z' fill='none' stroke='%237c3aed' stroke-width='2.5' stroke-linejoin='round'/><circle cx='16' cy='16' r='3' fill='%23a855f7'/></svg>" />
+</head>
+<body>
+  <!-- Background layer: subtle hex grid -->
+  <div class="bg-layer" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="HiveMine">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 3 L27 9 L27 23 L16 29 L5 23 L5 9 Z" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round"/>
+          <circle cx="16" cy="16" r="3" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">HiveMine</span>
+      </a>
+
+      <div class="header-meta">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-label">Live · Aleo Mainnet</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main">
+    <!-- Page header -->
+    <section class="page-head">
+      <h1 class="page-title">AE1 Fleet Dashboard</h1>
+      <p class="page-sub">115× IceRiver AE1 · Aleo Network · ZKWork Pool</p>
+    </section>
+
+    <!-- Section 1: Hero Stats -->
+    <section class="stats-grid" aria-label="Fleet overview statistics">
+      <!-- Card 1: Fleet Hashrate -->
+      <article class="stat-card">
+        <div class="stat-label">Fleet Hashrate</div>
+        <div class="stat-value mono">
+          34,500 <span class="stat-unit">MH/s</span>
+        </div>
+        <div class="stat-sub">115 × IceRiver AE1 @ 300 MH/s</div>
+        <div class="stat-meta">
+          <span class="chip chip-violet">Pool share 17.0%</span>
+        </div>
+      </article>
+
+      <!-- Card 2: Today's Payout -->
+      <article class="stat-card">
+        <div class="stat-label">Today's Payout</div>
+        <div class="stat-value mono">
+          1,629.5 <span class="stat-unit">ALEO</span>
+        </div>
+        <div class="stat-sub">$75.44 at $0.0463/ALEO</div>
+        <div class="stat-meta">
+          <span class="chip chip-success">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Paid 2026-04-20 02:38 UTC
+          </span>
+        </div>
+      </article>
+
+      <!-- Card 3: 22-Day Total -->
+      <article class="stat-card">
+        <div class="stat-label">22-Day Total</div>
+        <div class="stat-value mono">
+          29,905.5 <span class="stat-unit">ALEO</span>
+        </div>
+        <div class="stat-sub">$1,384.63 earned</div>
+        <div class="stat-meta">
+          <span class="chip">Mar 29 → Apr 20, 2026</span>
+        </div>
+      </article>
+
+      <!-- Card 4: Daily Average -->
+      <article class="stat-card">
+        <div class="stat-label">Daily Average</div>
+        <div class="stat-value mono">
+          1,360 <span class="stat-unit">ALEO/day</span>
+        </div>
+        <div class="stat-sub">$62.95/day average</div>
+        <div class="stat-meta">
+          <span class="chip">22-day span · 21 payouts</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 2: Payout History Chart -->
+    <section class="panel" aria-labelledby="chart-title">
+      <header class="panel-head">
+        <div>
+          <h2 id="chart-title" class="panel-title">Payout History</h2>
+          <p class="panel-sub">Daily ALEO earnings · Mar 29 → Apr 20, 2026</p>
+        </div>
+        <div class="legend-group">
+          <span class="legend-item"><span class="legend-swatch" style="background:#7c3aed"></span>ALEO earned</span>
+        </div>
+      </header>
+      <div class="chart-wrap">
+        <canvas id="payoutChart" aria-label="Bar chart of daily ALEO payouts"></canvas>
+      </div>
+    </section>
+
+    <!-- Section 3: Profitability Calculator -->
+    <section class="panel" aria-labelledby="calc-title">
+      <header class="panel-head">
+        <div>
+          <h2 id="calc-title" class="panel-title">Profitability Calculator</h2>
+          <p class="panel-sub">Interactive · Fleet draw 53.0 kW (reverse-engineered from $2,100/mo bill)</p>
+        </div>
+      </header>
+
+      <!-- Breakeven banner -->
+      <div class="breakeven" id="breakevenBanner">
+        <div class="be-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3-8 4 16 3-8h4"/>
+          </svg>
+        </div>
+        <div class="be-body">
+          <div class="be-label">Breakeven Price</div>
+          <div class="be-text">
+            ALEO needs <span class="mono be-strong">$0.0515</span> to break even
+            <span class="be-sep">·</span>
+            Current: <span class="mono">$0.0463</span>
+            <span class="be-delta mono">−10.1%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <div class="calc-control">
+          <div class="calc-control-head">
+            <label for="kwhRate" class="calc-label">Electricity rate</label>
+            <div class="calc-input-wrap">
+              <span class="calc-input-prefix">$</span>
+              <input id="kwhRateInput" type="number" class="calc-input mono" min="0.03" max="0.20" step="0.005" value="0.055" aria-label="Electricity rate in dollars per kWh" />
+              <span class="calc-input-suffix">/ kWh</span>
+            </div>
+          </div>
+          <input id="kwhRate" type="range" min="0.03" max="0.20" step="0.005" value="0.055" class="slider" aria-label="Electricity rate slider" />
+          <div class="slider-scale mono">
+            <span>$0.03</span>
+            <span>$0.07</span>
+            <span>$0.12</span>
+            <span>$0.16</span>
+            <span>$0.20</span>
+          </div>
+          <div class="calc-note mono">Actual bill: <span class="be-strong">$2,100/mo</span> @ 53.0 kW → <span class="be-strong">$0.055/kWh</span></div>
+        </div>
+
+        <div class="calc-outputs" id="calcOutputs">
+          <div class="calc-out">
+            <div class="calc-out-label">Power cost / day</div>
+            <div class="calc-out-value mono" id="outPowerCost">—</div>
+            <div class="calc-out-sub mono">53.0 kW × 24 h</div>
+          </div>
+          <div class="calc-out">
+            <div class="calc-out-label">Net profit / day</div>
+            <div class="calc-out-value mono" id="outNetDay">—</div>
+            <div class="calc-out-sub mono" id="outMargin">—</div>
+          </div>
+          <div class="calc-out">
+            <div class="calc-out-label">Net profit / month</div>
+            <div class="calc-out-value mono" id="outNetMonth">—</div>
+            <div class="calc-out-sub mono">30-day projection</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Pool Stats -->
+    <section class="panel" aria-labelledby="pool-title">
+      <header class="panel-head">
+        <div>
+          <h2 id="pool-title" class="panel-title">ZKWork Pool Stats</h2>
+          <p class="panel-sub">Reference snapshot · April 20, 2026</p>
+        </div>
+        <div class="legend-group">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="legend-item">Live reference</span>
+        </div>
+      </header>
+
+      <div class="pool-grid">
+        <div class="pool-cell">
+          <div class="pool-label">Pool Hashrate</div>
+          <div class="pool-value mono">203.9 <span class="pool-unit">GH/s</span></div>
+        </div>
+        <div class="pool-cell">
+          <div class="pool-label">Active Miners</div>
+          <div class="pool-value mono">438</div>
+        </div>
+        <div class="pool-cell">
+          <div class="pool-label">Active Workers</div>
+          <div class="pool-value mono">1,158</div>
+        </div>
+        <div class="pool-cell">
+          <div class="pool-label">Solutions / hr</div>
+          <div class="pool-value mono">15.3</div>
+        </div>
+        <div class="pool-cell">
+          <div class="pool-label">Pool ALEO / hr</div>
+          <div class="pool-value mono">831,749</div>
+        </div>
+        <div class="pool-cell">
+          <div class="pool-label">Your pool share</div>
+          <div class="pool-value mono accent">17.0<span class="pool-unit">%</span></div>
+        </div>
+        <div class="pool-cell">
+          <div class="pool-label">Payout rate</div>
+          <div class="pool-value mono">0.1233</div>
+          <div class="pool-foot mono">ALEO per MH·hr</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Payout History Table -->
+    <section class="panel" aria-labelledby="table-title">
+      <header class="panel-head">
+        <div>
+          <h2 id="table-title" class="panel-title">Payout History</h2>
+          <p class="panel-sub">All 21 confirmed payouts · sorted newest first</p>
+        </div>
+      </header>
+
+      <div class="table-wrap">
+        <table class="payout-table">
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col" class="num">ALEO</th>
+              <th scope="col" class="num">USD</th>
+              <th scope="col">Transaction</th>
+            </tr>
+          </thead>
+          <tbody id="payoutTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 3 L27 9 L27 23 L16 29 L5 23 L5 9 Z" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round"/>
+          <circle cx="16" cy="16" r="3" fill="currentColor"/>
+        </svg>
+        <span>HiveMine · Part of The Hive Civilization Network · <a href="https://thehiveryiq.com" target="_blank" rel="noopener">thehiveryiq.com</a></span>
+      </div>
+      <a class="footer-link" href="https://zk.work/en/aleo/miner/aleo1cyk7r2jmd7lfcftzyy85z4j5x6rlern598qecx8v2ms738xcvgyq72q6tk" target="_blank" rel="noopener">
+        View on ZKWork
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
